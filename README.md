@@ -2,7 +2,7 @@
 
 Android application for **UNEC Students Hub**. The launcher opens the live website in a Trusted Web Activity, so the site and APK share the same layouts, themes, menus and web account.
 
-[Download the Android 1.2.2 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.2.2-preview.apk) (Android 8.0+).
+[Download the Android 1.2.3 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.2.3-preview.apk) (Android 8.0+).
 
 Press and hold the launcher icon and choose **Oflayn alətlər** (**Offline tools**) to open the bundled tools and saved Android data. They also open automatically when Android has no active network. On devices whose browser cannot open a Trusted Web Activity, the site opens through a browser tab.
 
