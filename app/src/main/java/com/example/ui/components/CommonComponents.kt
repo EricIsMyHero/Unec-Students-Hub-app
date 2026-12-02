@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -42,6 +43,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -52,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.R
 import com.example.data.model.MaterialItem
 import com.example.data.model.PdfTypeMeta
 import com.example.ui.strings.LocalStrings
@@ -91,21 +94,14 @@ fun UnecTopBar(
                     )
                 }
             } else {
-                Box(
+                Image(
+                    painter = painterResource(R.drawable.brand_icon),
+                    contentDescription = null,
                     modifier = Modifier
                         .padding(start = 12.dp, end = 4.dp)
                         .size(34.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(pal.accent),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        text = "U",
-                        color = Color.White,
-                        fontWeight = FontWeight.ExtraBold,
-                        fontSize = 18.sp
-                    )
-                }
+                        .clip(RoundedCornerShape(9.dp))
+                )
             }
         },
         title = {
