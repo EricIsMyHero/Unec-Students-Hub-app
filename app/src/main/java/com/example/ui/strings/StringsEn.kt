@@ -13,6 +13,7 @@ val StringsEn: Map<String, String> = mapOf(
     "navOnlineDashboard" to "Online profile and wardrobe",
     "opensInBrowser" to "Opens in your browser",
     "unepolyOffline" to "UNEC campus board game · Offline",
+    "gameUnavailable" to "The game could not be opened.",
     "gamesRingEscape" to "Ring Escape",
     "gamesTowerDescent" to "Tower Descent",
     "gamesSemesterDefense" to "UNEC · Semester Defense",

@@ -1,10 +1,12 @@
 # UNEC Students Hub (Android)
 
-Native Android application for **UNEC Students Hub**, built with **Kotlin**, **Jetpack Compose**, **Material 3**, **Room**, **DataStore**, and **Navigation Compose**.
+Android application for **UNEC Students Hub**. The launcher opens the live website in a Trusted Web Activity, so the site and APK share the same layouts, themes, menus and web account.
 
-[Download the Android 1.1.0 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.1.0-preview.apk) (Android 8.0+).
+[Download the Android 1.2.0 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.2.0-preview.apk) (Android 8.0+).
 
-## Core Features
+Press and hold the launcher icon and choose **Oflayn alətlər** (**Offline tools**) to open the bundled tools and saved Android data. They also open automatically when Android has no active network. On devices whose browser cannot open a Trusted Web Activity, the site opens through a browser tab.
+
+## Bundled tools
 - **Functions and Games**: Open study tools, Unepoly, and website features from the Functions tab. Unepoly runs offline in the app. Discounts, career listings, the online wardrobe and Arena records open in the browser.
 - **Course Materials & Subject Catalog**: Browse PDFs, study resources, and extra materials across Courses 1–4 and UNEC majors, filter by format/type/major, favorite items, rate materials, add study notes, open/download PDFs, and report issues.
 - **Practice**: Opens the website's practice screen in the browser, where sign-in, results, written practice and daily limits are managed by the website. The native prototype's local quiz implementation is retained in the codebase but is not exposed as the main practice flow.
@@ -18,9 +20,9 @@ Native Android application for **UNEC Students Hub**, built with **Kotlin**, **J
 
 ## Data and account limitations
 
-The app includes an offline snapshot of the public material catalog, curricula and Student Compass. On launch it checks `https://unecstudentshub.com/data/mobile-catalog.json` in the background and applies a valid downloaded snapshot on the next cold start. If the download fails, the last valid snapshot or the bundled data remains available.
+The bundled tools include a snapshot of the public material catalog, curricula and Student Compass. When you open them with an active network, they check `https://unecstudentshub.com/data/mobile-catalog.json` in the background. A valid snapshot takes effect on the next cold start.
 
-The native app does **not** currently sign in to Firebase or synchronize profiles, favorites, ratings, requests, quiz history, or progress with the website. These native records stay on the device. Website practice and shared requests open in the browser and use the website account and its existing rules. Do not present this app as having native cloud synchronization or publish it as a production release without completing and testing those integrations.
+The main screen uses website sign-in and website storage. Profiles, favorites, ratings, requests, quiz history and progress created in the bundled tools stay on the device.
 
 ## Build and test
 
@@ -32,4 +34,4 @@ Install JDK 21, Android SDK Platform 36 and Build Tools 36, then run:
 
 On Windows, run `gradlew.bat :app:assembleDebug :app:testDebugUnitTest` instead. The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. It is signed with the machine's local debug key and is for testing, not distribution.
 
-Release builds are unsigned by default. To sign a release with your privately managed upload key, set `UNEC_RELEASE_KEYSTORE`, `UNEC_RELEASE_STORE_PASSWORD`, `UNEC_RELEASE_KEY_ALIAS` and `UNEC_RELEASE_KEY_PASSWORD` in the build environment. Keep the keystore and passwords outside the repository and back them up securely. Register the intended Android package and signing certificate in Firebase before implementing native Google sign-in.
+Release builds are unsigned by default. To sign a release with your privately managed upload key, set `UNEC_RELEASE_KEYSTORE`, `UNEC_RELEASE_STORE_PASSWORD`, `UNEC_RELEASE_KEY_ALIAS` and `UNEC_RELEASE_KEY_PASSWORD` in the build environment. Keep the keystore and passwords outside the repository and back them up securely. The website publishes the app package and preview signing certificate in `/.well-known/assetlinks.json`. Publish the fingerprint of any new distribution key there before distributing an APK signed with that key.

@@ -13,8 +13,8 @@ android {
         applicationId = "com.aistudio.unecstudentshub.kxmvqz"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1.0"
+        versionCode = 3
+        versionName = "1.2.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -59,6 +59,7 @@ android {
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    implementation(libs.android.browser.helper)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)

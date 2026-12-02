@@ -1,37 +1,37 @@
 package com.example
 
-import android.os.Bundle
-import androidx.activity.ComponentActivity
-import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.ui.components.MainShell
-import com.example.ui.strings.LocalStrings
-import com.example.ui.strings.stringsFor
-import com.example.ui.theme.UnecTheme
-import com.example.ui.viewmodel.MainViewModel
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.ConnectivityManager
+import com.google.androidbrowserhelper.trusted.LauncherActivity
+import com.google.androidbrowserhelper.trusted.TwaLauncher
 
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        val app = application as UnecApp
-        setContent {
-            val mainViewModel: MainViewModel = viewModel(factory = app.viewModelFactory)
-            val prefs by mainViewModel.prefsState.collectAsState()
-            val strings = stringsFor(prefs.lang)
+class MainActivity : LauncherActivity() {
+    override fun shouldLaunchImmediately(): Boolean {
+        val connection = getSystemService(ConnectivityManager::class.java)
+        if (connection == null || connection.activeNetwork != null) return true
 
-            CompositionLocalProvider(LocalStrings provides strings) {
-                UnecTheme(themeKey = prefs.themeKey) {
-                    MainShell(
-                        factory = app.viewModelFactory,
-                        mainViewModel = mainViewModel
-                    )
+        openOffline()
+        return false
+    }
+
+    override fun getFallbackStrategy(): TwaLauncher.FallbackStrategy {
+        return TwaLauncher.FallbackStrategy { context, builder, browser, completed ->
+            try {
+                if (browser == null) {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, builder.uri))
+                    completed?.run()
+                } else {
+                    TwaLauncher.CCT_FALLBACK_STRATEGY.launch(context, builder, browser, completed)
                 }
+            } catch (_: ActivityNotFoundException) {
+                openOffline()
             }
         }
+    }
+
+    private fun openOffline() {
+        startActivity(Intent(this, OfflineActivity::class.java))
+        finish()
     }
 }

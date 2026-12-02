@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="website_launch_url" translatable="false">https://unecstudentshub.com/?splash=off</string>
+    <string name="website_asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://unecstudentshub.com\"}}]</string>
+    <string name="offline_tools">Oflayn alətlər</string>
+    <string name="offline_loading">Oflayn materiallar hazırlanır…</string>
+    <string name="offline_unavailable">Oflayn materialları açmaq mümkün olmadı.</string>
+</resources>

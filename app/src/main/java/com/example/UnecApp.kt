@@ -3,7 +3,7 @@ package com.example
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
-import android.os.Build
+import android.net.ConnectivityManager
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
@@ -19,17 +19,29 @@ import com.example.ui.viewmodel.TimerViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 
 class UnecApp : Application() {
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    lateinit var catalogRepository: CatalogRepository
-        private set
-    lateinit var newsRepository: NewsRepository
-        private set
-    lateinit var studyRepository: StudyRepository
-        private set
+    private val catalogRepository by lazy { CatalogRepository(this) }
+    private val newsRepository by lazy { NewsRepository() }
+    private val studyRepository by lazy {
+        StudyRepository(AppDatabase.getInstance(this), PreferencesManager(this))
+    }
+
+    private val offlineReady by lazy {
+        appScope.async<Unit> {
+            catalogRepository.prepareOfflineIndex()
+            createNotificationChannel()
+            if (getSystemService(ConnectivityManager::class.java)?.activeNetwork != null) {
+                appScope.launch { CatalogUpdater(this@UnecApp).refresh() }
+            }
+        }
+    }
+
+    suspend fun prepareOffline() = offlineReady.await()
 
     val viewModelFactory: ViewModelProvider.Factory by lazy {
         viewModelFactory {
@@ -57,29 +69,15 @@ class UnecApp : Application() {
         }
     }
 
-    override fun onCreate() {
-        super.onCreate()
-        val db = AppDatabase.getInstance(this)
-        val prefs = PreferencesManager(this)
-        catalogRepository = CatalogRepository(this)
-        appScope.launch { CatalogUpdater(this@UnecApp).refresh() }
-        newsRepository = NewsRepository()
-        studyRepository = StudyRepository(db, prefs)
-        createNotificationChannel()
-    }
-
     private fun createNotificationChannel() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(
-                TIMER_CHANNEL_ID,
-                getString(R.string.timer_channel_name),
-                NotificationManager.IMPORTANCE_HIGH
-            ).apply {
-                description = getString(R.string.timer_channel_desc)
-            }
-            val nm = getSystemService(NotificationManager::class.java)
-            nm?.createNotificationChannel(channel)
+        val channel = NotificationChannel(
+            TIMER_CHANNEL_ID,
+            getString(R.string.timer_channel_name),
+            NotificationManager.IMPORTANCE_HIGH
+        ).apply {
+            description = getString(R.string.timer_channel_desc)
         }
+        getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)
     }
 
     companion object {

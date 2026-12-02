@@ -13,6 +13,7 @@ val StringsAz: Map<String, String> = mapOf(
     "navOnlineDashboard" to "Onlayn profil və qarderob",
     "opensInBrowser" to "Brauzerdə açılır",
     "unepolyOffline" to "UNEC kampusunda stolüstü oyun · Oflayn",
+    "gameUnavailable" to "Oyunu açmaq mümkün olmadı.",
     "gamesRingEscape" to "Halqadan çıxış",
     "gamesTowerDescent" to "Qüllə enişi",
     "gamesSemesterDefense" to "UNEC · Semestr müdafiəsi",

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_tools">Offline tools</string>
+    <string name="offline_loading">Preparing offline materials…</string>
+    <string name="offline_unavailable">The offline materials could not be opened.</string>
+</resources>

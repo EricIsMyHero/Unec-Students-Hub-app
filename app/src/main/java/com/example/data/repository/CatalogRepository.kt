@@ -42,6 +42,14 @@ class CatalogRepository(private val context: Context) {
         cachedCatalog?.compass ?: json.decodeFromString<List<CompassArticleJson>>(text)
     }
 
+    fun prepareOfflineIndex() {
+        // Initialize the same lazy datasets the UI reads, on its caller's IO dispatcher.
+        allMaterials
+        subjectCatalog
+        curriculumBundle
+        compassArticles
+    }
+
     val pdfTypes: Map<String, PdfTypeMeta> get() = materialsCatalog.pdfTypes
 
     val allMaterials: List<MaterialItem> by lazy { buildIndex() }
