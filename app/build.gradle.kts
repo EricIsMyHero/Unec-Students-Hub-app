@@ -13,8 +13,8 @@ android {
         applicationId = "com.aistudio.unecstudentshub.kxmvqz"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.2.0"
+        versionCode = 4
+        versionName = "1.2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -51,6 +51,8 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
 
+    testOptions.unitTests.isIncludeAndroidResources = true
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -59,6 +61,7 @@ android {
 
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18.1")
     implementation(libs.android.browser.helper)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)
