@@ -2,7 +2,7 @@
 
 Native Android application for **UNEC Students Hub**, built with **Kotlin**, **Jetpack Compose**, **Material 3**, **Room**, **DataStore**, and **Navigation Compose**.
 
-[Download the Android 1.1.0 preview APK](https://github.com/EricIsMyHero/Unec-Students-Hub-app/releases/download/v1.1.0-preview/unec-students-hub-1.1.0-preview.apk) (Android 8.0+).
+[Download the Android 1.1.0 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.1.0-preview.apk) (Android 8.0+).
 
 ## Core Features
 - **Functions and Games**: Open study tools, Unepoly, and website features from the Functions tab. Unepoly runs offline in the app. Discounts, career listings, the online wardrobe and Arena records open in the browser.
