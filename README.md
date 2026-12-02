@@ -2,7 +2,10 @@
 
 Native Android application for **UNEC Students Hub**, built with **Kotlin**, **Jetpack Compose**, **Material 3**, **Room**, **DataStore**, and **Navigation Compose**.
 
+[Download the Android 1.1.0 preview APK](https://github.com/EricIsMyHero/Unec-Students-Hub-app/releases/download/v1.1.0-preview/unec-students-hub-1.1.0-preview.apk) (Android 8.0+).
+
 ## Core Features
+- **Functions and Games**: Open study tools, Unepoly, and website features from the Functions tab. Unepoly runs offline in the app. Discounts, career listings, the online wardrobe and Arena records open in the browser.
 - **Course Materials & Subject Catalog**: Browse PDFs, study resources, and extra materials across Courses 1–4 and UNEC majors, filter by format/type/major, favorite items, rate materials, add study notes, open/download PDFs, and report issues.
 - **Practice**: Opens the website's practice screen in the browser, where sign-in, results, written practice and daily limits are managed by the website. The native prototype's local quiz implementation is retained in the codebase but is not exposed as the main practice flow.
 - **GPA Calculator & Predictor**: UNEC earned-credit (`score >= 51`) GPA calculation with animated ring indicator, snapshot history comparison, target GPA prediction, and sharing.

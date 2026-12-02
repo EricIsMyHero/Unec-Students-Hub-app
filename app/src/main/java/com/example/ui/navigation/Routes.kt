@@ -6,6 +6,15 @@ import kotlinx.serialization.Serializable
 data object HomeRoute
 
 @Serializable
+data object FunctionsRoute
+
+@Serializable
+data object GamesRoute
+
+@Serializable
+data object UnepolyRoute
+
+@Serializable
 data class MaterialsRoute(
     val initialFavOnly: Boolean = false,
     val initialSubjectSearch: String = ""

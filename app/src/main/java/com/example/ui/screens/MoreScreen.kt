@@ -26,6 +26,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Email
 import androidx.compose.material.icons.rounded.Explore
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Group
 import androidx.compose.material.icons.rounded.Info
@@ -84,6 +85,7 @@ fun MoreScreen(
     onOpenCompass: () -> Unit,
     onOpenRequests: () -> Unit,
     onOpenTimer: () -> Unit,
+    onOpenSupport: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val pal = LocalUnecPalette.current
@@ -141,6 +143,14 @@ fun MoreScreen(
                     title = s("navTimer"),
                     onClick = onOpenTimer,
                     testTag = "more_timer"
+                )
+            }
+            item {
+                MoreRowItem(
+                    icon = Icons.Rounded.Favorite,
+                    title = s("navSupport"),
+                    onClick = onOpenSupport,
+                    testTag = "more_support"
                 )
             }
             item {
@@ -311,11 +321,12 @@ fun MoreScreen(
 }
 
 @Composable
-private fun MoreRowItem(
+internal fun MoreRowItem(
     icon: ImageVector,
     title: String,
     onClick: () -> Unit,
-    testTag: String
+    testTag: String,
+    subtitle: String? = null
 ) {
     val pal = LocalUnecPalette.current
     Surface(
@@ -333,7 +344,12 @@ private fun MoreRowItem(
         ) {
             Icon(icon, contentDescription = null, tint = pal.accent2)
             Spacer(Modifier.width(14.dp))
-            Text(title, modifier = Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                if (subtitle != null) {
+                    Text(subtitle, style = MaterialTheme.typography.bodySmall, color = pal.textMuted)
+                }
+            }
             Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, contentDescription = null, tint = pal.textMuted)
         }
     }

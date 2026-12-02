@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.MenuBook
 import androidx.compose.material.icons.rounded.MoreHoriz
@@ -54,6 +54,8 @@ import com.example.ui.navigation.CompassArticleRoute
 import com.example.ui.navigation.CompassRoute
 import com.example.ui.navigation.CurriculumRoute
 import com.example.ui.navigation.DashboardRoute
+import com.example.ui.navigation.FunctionsRoute
+import com.example.ui.navigation.GamesRoute
 import com.example.ui.navigation.GpaRoute
 import com.example.ui.navigation.HomeRoute
 import com.example.ui.navigation.MaterialDetailRoute
@@ -65,10 +67,13 @@ import com.example.ui.navigation.SubjectDetailRoute
 import com.example.ui.navigation.SupportRoute
 import com.example.ui.navigation.TestsRoute
 import com.example.ui.navigation.TimerRoute
+import com.example.ui.navigation.UnepolyRoute
 import com.example.ui.screens.CompassArticleScreen
 import com.example.ui.screens.CompassScreen
 import com.example.ui.screens.CurriculumScreen
 import com.example.ui.screens.DashboardScreen
+import com.example.ui.screens.FunctionsScreen
+import com.example.ui.screens.GamesScreen
 import com.example.ui.screens.GpaScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.MaterialDetailScreen
@@ -79,6 +84,7 @@ import com.example.ui.screens.RequestsScreen
 import com.example.ui.screens.SubjectDetailScreen
 import com.example.ui.screens.SupportScreen
 import com.example.ui.screens.TimerScreen
+import com.example.ui.screens.UnepolyScreen
 import com.example.ui.screens.WebsitePracticeScreen
 import com.example.ui.strings.LocalStrings
 import com.example.ui.strings.s
@@ -122,12 +128,15 @@ fun MainShell(
     val isPrimaryTab = currentDest?.let { dest ->
         dest.hasRoute<HomeRoute>() ||
             dest.hasRoute<MaterialsRoute>() ||
-            dest.hasRoute<SupportRoute>() ||
+            dest.hasRoute<FunctionsRoute>() ||
             dest.hasRoute<MoreRoute>()
     } ?: true
 
     val topTitle = when {
         currentDest == null || currentDest.hasRoute<HomeRoute>() -> s("appName")
+        currentDest.hasRoute<FunctionsRoute>() -> s("navFunctions")
+        currentDest.hasRoute<GamesRoute>() -> s("navGames")
+        currentDest.hasRoute<UnepolyRoute>() -> "Unepoly"
         currentDest.hasRoute<MaterialsRoute>() -> s("coursesTitle")
         currentDest.hasRoute<SubjectDetailRoute>() -> s("subjectInfo")
         currentDest.hasRoute<MaterialDetailRoute>() -> s("mdShortInfo")
@@ -145,8 +154,8 @@ fun MainShell(
 
     val navItems = listOf(
         PrimaryNavItem("nav_home", "navHome", Icons.Rounded.Home, HomeRoute),
+        PrimaryNavItem("nav_functions", "navFunctions", Icons.Rounded.Apps, FunctionsRoute),
         PrimaryNavItem("nav_courses", "navCourses", Icons.Rounded.MenuBook, MaterialsRoute()),
-        PrimaryNavItem("nav_support", "navSupport", Icons.Rounded.Favorite, SupportRoute),
         PrimaryNavItem("nav_more", "navMore", Icons.Rounded.MoreHoriz, MoreRoute)
     )
 
@@ -187,7 +196,7 @@ fun MainShell(
                             val selected = when (item.route) {
                                 is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
                                 is MaterialsRoute -> currentDest?.hasRoute<MaterialsRoute>() == true
-                                is SupportRoute -> currentDest?.hasRoute<SupportRoute>() == true
+                                is FunctionsRoute -> currentDest?.hasRoute<FunctionsRoute>() == true
                                 is MoreRoute -> currentDest?.hasRoute<MoreRoute>() == true
                                 else -> false
                             }
@@ -214,7 +223,7 @@ fun MainShell(
                             val selected = when (item.route) {
                                 is HomeRoute -> currentDest?.hasRoute<HomeRoute>() == true
                                 is MaterialsRoute -> currentDest?.hasRoute<MaterialsRoute>() == true
-                                is SupportRoute -> currentDest?.hasRoute<SupportRoute>() == true
+                                is FunctionsRoute -> currentDest?.hasRoute<FunctionsRoute>() == true
                                 is MoreRoute -> currentDest?.hasRoute<MoreRoute>() == true
                                 else -> false
                             }
@@ -393,6 +402,18 @@ fun MainShell(
                             SupportScreen()
                         }
 
+                        composable<FunctionsRoute> {
+                            FunctionsScreen(onNavigate = { navController.navigate(it) })
+                        }
+
+                        composable<GamesRoute> {
+                            GamesScreen(onOpenUnepoly = { navController.navigate(UnepolyRoute) })
+                        }
+
+                        composable<UnepolyRoute> {
+                            UnepolyScreen(onBack = { navController.popBackStack() })
+                        }
+
                         composable<MoreRoute> {
                             MoreScreen(
                                 prefs = prefs,
@@ -401,7 +422,8 @@ fun MainShell(
                                 onOpenFavorites = { navController.navigate(MaterialsRoute(initialFavOnly = true)) },
                                 onOpenCompass = { navController.navigate(CompassRoute) },
                                 onOpenRequests = { navController.navigate(RequestsRoute) },
-                                onOpenTimer = { navController.navigate(TimerRoute) }
+                                onOpenTimer = { navController.navigate(TimerRoute) },
+                                onOpenSupport = { navController.navigate(SupportRoute) }
                             )
                         }
                     }
