@@ -2,7 +2,7 @@
 
 Android application for **UNEC Students Hub**. The launcher opens the live website in a Trusted Web Activity, so the site and APK share the same layouts, themes, menus and web account.
 
-[Download the Android 1.2.3 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.2.3-preview.apk) (Android 8.0+).
+[Download the Android 1.2.4 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.2.4-preview.apk) (Android 8.0+).
 
 Press and hold the launcher icon and choose **Oflayn alətlər** (**Offline tools**) to open the bundled tools and saved Android data. They also open automatically when Android has no active network. On devices whose browser cannot open a Trusted Web Activity, the site opens through a browser tab.
 
@@ -35,3 +35,20 @@ Install JDK 21, Android SDK Platform 36 and Build Tools 36, then run:
 On Windows, run `gradlew.bat :app:assembleDebug :app:testDebugUnitTest` instead. The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. It is signed with the machine's local debug key and is for testing, not distribution.
 
 Release builds are unsigned by default. To sign a release with your privately managed upload key, set `UNEC_RELEASE_KEYSTORE`, `UNEC_RELEASE_STORE_PASSWORD`, `UNEC_RELEASE_KEY_ALIAS` and `UNEC_RELEASE_KEY_PASSWORD` in the build environment. Keep the keystore and passwords outside the repository and back them up securely. The website publishes the app package and preview signing certificate in `/.well-known/assetlinks.json`. Publish the fingerprint of any new distribution key there before distributing an APK signed with that key.
+
+## Native catalog search
+
+The offline Materials and Student Compass screens normalize Azerbaijani and English text in Kotlin. Rust matches all query terms within each row via JNI. Kotlin handles searches when the native library is unavailable or the input exceeds the native path's limits. Both paths preserve ordering and screen filters.
+
+Gradle packages the four libraries in `app/src/main/jniLibs`. To rebuild them on Linux x86-64, install Rust 1.91.1 and Android NDK r28c, then set `ANDROID_NDK_HOME` to the NDK directory. Run these commands from the repository root.
+
+```sh
+rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
+native/build.sh
+cargo test --locked --manifest-path native/Cargo.toml
+cargo build --release --locked --manifest-path native/Cargo.toml
+LD_LIBRARY_PATH="$PWD/native/target/release:$LD_LIBRARY_PATH" UNEC_TEST_JNI=1 \
+  ./gradlew :app:testDebugUnitTest --rerun-tasks
+```
+
+Commit the rebuilt libraries with native source changes. When dependencies change, update the notices in `app/src/main/assets/native-search-notices.txt` as well.

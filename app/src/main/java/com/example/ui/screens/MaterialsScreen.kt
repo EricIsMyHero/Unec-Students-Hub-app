@@ -54,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.model.SubjectSummary
+import com.example.domain.CatalogSearch
 import com.example.data.repository.CatalogRepository
 import com.example.ui.components.BadgePill
 import com.example.ui.components.MaterialCard
@@ -94,11 +95,13 @@ fun MaterialsScreen(
         listOf("all") + CatalogRepository.MAJOR_I18N_KEYS.keys.toList() + CatalogRepository.TUDIFAK_KEY
     }
 
+    val searchIndex = remember(allMaterials) {
+        CatalogSearch(allMaterials, alreadyNormalized = true) { it.searchNormalized }
+    }
     val filteredMaterials = remember(
         allMaterials, searchQuery, favOnly, favoriteKeys, formatFilter, typeFilter, selectedMajor
     ) {
-        val terms = CatalogRepository.normAz(searchQuery).split(" ").filter { it.isNotBlank() }
-        allMaterials.filter { m ->
+        searchIndex.find(searchQuery).filter { m ->
             if (favOnly && m.favKey !in favoriteKeys) return@filter false
             if (formatFilter == "extra" && m.kind != "extra") return@filter false
             if (formatFilter in listOf("test", "yazili") && m.format != formatFilter) return@filter false
@@ -110,9 +113,7 @@ fun MaterialsScreen(
                     return@filter false
                 }
             }
-            if (terms.isNotEmpty()) {
-                terms.all { t -> m.searchNormalized.contains(t) }
-            } else true
+            true
         }
     }
 

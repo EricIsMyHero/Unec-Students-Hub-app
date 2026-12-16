@@ -44,7 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.model.CompassArticleJson
-import com.example.data.repository.CatalogRepository
+import com.example.domain.CatalogSearch
 import com.example.ui.components.BadgePill
 import com.example.ui.components.IntentHelpers
 import com.example.ui.strings.LocalStrings
@@ -72,24 +72,23 @@ fun CompassScreen(
     var savedOnly by remember { mutableStateOf(false) }
     var search by remember { mutableStateOf("") }
 
-    val filtered = remember(articles, audience, category, savedOnly, savedIds, search) {
-        val terms = CatalogRepository.normAz(search).split(" ").filter { it.isNotBlank() }
-        articles.filter { art ->
-            if (savedOnly && art.id !in savedIds) return@filter false
-            if (audience != "all" && audience !in art.audience) return@filter false
-            if (category != "all" && art.category != category) return@filter false
-            if (terms.isNotEmpty()) {
-                val blob = buildString {
-                    append(art.title.az).append(' ').append(art.title.en).append(' ')
-                    append(art.summary.az).append(' ').append(art.summary.en).append(' ')
-                    art.sections.forEach { sec ->
-                        append(sec.heading.az).append(' ').append(sec.heading.en).append(' ')
-                        sec.paragraphs.forEach { p -> append(p.az).append(' ').append(p.en).append(' ') }
-                    }
+    val searchIndex = remember(articles) {
+        CatalogSearch(articles) { art ->
+            buildString {
+                append(art.title.az).append(' ').append(art.title.en).append(' ')
+                append(art.summary.az).append(' ').append(art.summary.en).append(' ')
+                art.sections.forEach { sec ->
+                    append(sec.heading.az).append(' ').append(sec.heading.en).append(' ')
+                    sec.paragraphs.forEach { p -> append(p.az).append(' ').append(p.en).append(' ') }
                 }
-                val normBlob = CatalogRepository.normAz(blob)
-                terms.all { it in normBlob }
-            } else true
+            }
+        }
+    }
+    val filtered = remember(articles, audience, category, savedOnly, savedIds, search) {
+        searchIndex.find(search).filter { art ->
+            (!savedOnly || art.id in savedIds) &&
+                (audience == "all" || audience in art.audience) &&
+                (category == "all" || art.category == category)
         }
     }
 
