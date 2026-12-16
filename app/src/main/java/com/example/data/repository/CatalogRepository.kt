@@ -60,6 +60,7 @@ class CatalogRepository(private val context: Context) {
 
     val testBankSubjects: Map<String, List<TestSourceFile>> by lazy { buildTestBankCatalog() }
 
+    private val semesterIndex by lazy { SemesterIndex(curriculumBundle, ::canonSubjectName) }
     private val majorIndexCache = mutableMapOf<String, MajorIndex>()
 
     private data class MajorIndex(
@@ -417,27 +418,7 @@ class CatalogRepository(private val context: Context) {
         val codes = (listOf(code) + entries.map { it.code }).filter { it.isNotBlank() }.toSet()
 
         for (key in keys) {
-            val rows = mutableListOf<Triple<String, List<String>, Int>>()
-            curriculumBundle.curriculumData[key]?.let { plan ->
-                for (sem in 1..8) {
-                    plan.semesterList(sem).forEach { r ->
-                        rows.add(Triple(r.name, listOfNotNull(r.code) + r.codes, sem))
-                    }
-                }
-            }
-            curriculumBundle.curriculumCodes[key]?.let { idx ->
-                (idx.general + idx.major + idx.practice).forEach { r ->
-                    rows.add(Triple(r.name, listOf(r.code), r.semester))
-                }
-                (idx.generalElectives + idx.majorElectives).forEach { blk ->
-                    blk.subjects.forEach { r ->
-                        rows.add(Triple(r.name, listOf(r.code), blk.semester))
-                    }
-                }
-            }
-            val exact = rows.filter { canonSubjectName(it.first) == normalized }
-            val matches = exact.ifEmpty { rows.filter { r -> r.second.any { it in codes } } }
-            matches.forEach { if (it.third in 1..8) result.add(it.third) }
+            semesterIndex.match(key, normalized, codes).filterTo(result) { it in 1..8 }
         }
 
         if (result.isEmpty() && (majorKey == "all" || majorKey == TUDIFAK_KEY)) {
