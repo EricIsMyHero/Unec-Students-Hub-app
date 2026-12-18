@@ -273,7 +273,7 @@ SOFTWARE.
         <div class="segment" id="counts" role="group" aria-labelledby="player-label"></div>
         <div class="field-label">İştirakçılar</div><div class="configs" id="configs"></div>
         <label for="length" class="field-label">Semestr müddəti</label>
-        <select id="length"><option value="8">Qısa · 8 tur</option><option value="12" selected>Standart · 12 tur</option><option value="16">Uzun · 16 tur</option></select>
+        <select id="length"><option value="24">Qısa · 24 tur</option><option value="36" selected>Standart · 36 tur</option><option value="48">Uzun · 48 tur</option></select>
         <div class="start-actions"><button class="button primary full" id="start" type="button"><span data-icon="flag"></span> Oyuna başla</button><button type="button" class="button full" id="resume" hidden><span data-icon="reset"></span> Saxlanmış oyuna qayıt</button></div>
         <p class="muted" id="setup-error" role="status" hidden></p>
       </section>
@@ -426,7 +426,8 @@ const presets = [
   ['#2556af','card'], ['#a74f2b','cup'], ['#267459','laptop'], ['#8247a1','book']
 ];
 const stateKey = 'unec-kampus-v1';
-const lengths = [8, 12, 16];
+// Keep the original limit when resuming a game saved before longer semesters.
+const savedLengths = new Set([8, 12, 16, ...Array.from($('length').options, option => Number(option.value))]);
 const emptyEstate = () => board.map(() => ({ owner:null, level:0, pawned:false }));
 const dialog = $('modal'), reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let game = null, activeDialog = null, botTimer = 0, setupCount = 2;
@@ -480,7 +481,7 @@ function persist() {
 function savedGame() {
   try {
     const saved = JSON.parse(localStorage.getItem(stateKey));
-    if (saved?.version !== 1 || !lengths.includes(saved.maxRounds) ||
+    if (saved?.version !== 1 || !savedLengths.has(saved.maxRounds) ||
         !Array.isArray(saved.players) || saved.players.length < 2 || saved.players.length > 4 ||
         !Array.isArray(saved.estates) || saved.estates.length !== board.length ||
         !saved.players[saved.turn] || !Array.isArray(saved.logs) || !saved.decks ||
