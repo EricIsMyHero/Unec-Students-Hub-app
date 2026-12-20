@@ -54,7 +54,7 @@ val StringsEn: Map<String, String> = mapOf(
     "featCompassDesc" to "Practical guidance for students and applicants.",
     "featTestsDesc" to "Test your knowledge with automated PDF question banks.",
     "featGpaDesc" to "Calculate your UNEC GPA and target score.",
-    "featPlanDesc" to "Track 8-semester study plans across 15 majors.",
+    "featPlanDesc" to "Track 8-semester study plans across 25 majors.",
     "featRequestsDesc" to "Post and browse student material requests.",
     "featTimerDesc" to "Pomodoro focus timer and exam countdowns.",
     "featDashDesc" to "Track your XP rank, streak, and badges.",

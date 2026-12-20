@@ -34,7 +34,11 @@ class CatalogRepository(private val context: Context) {
 
     val curriculumBundle: CurriculumBundleJson by lazy {
         val text = context.assets.open("curriculum.json").bufferedReader().use { it.readText() }
-        cachedCatalog?.curriculum ?: json.decodeFromString<CurriculumBundleJson>(text)
+        val bundled = json.decodeFromString<CurriculumBundleJson>(text)
+        cachedCatalog?.curriculum?.takeIf {
+            it.curriculumData.keys.containsAll(bundled.curriculumData.keys) &&
+                it.curriculumCodes.keys.containsAll(bundled.curriculumCodes.keys)
+        } ?: bundled
     }
 
     val compassArticles: List<CompassArticleJson> by lazy {

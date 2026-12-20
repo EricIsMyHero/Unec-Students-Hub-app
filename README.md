@@ -11,7 +11,7 @@ Press and hold the launcher icon and choose **Oflayn alətlər** (**Offline tool
 - **Course Materials & Subject Catalog**: Browse PDFs, study resources, and extra materials across Courses 1–4 and UNEC majors, filter by format/type/major, favorite items, rate materials, add study notes, open/download PDFs, and report issues.
 - **Practice**: Opens the website's practice screen in the browser, where sign-in, results, written practice and daily limits are managed by the website. The native prototype's local quiz implementation is retained in the codebase but is not exposed as the main practice flow.
 - **GPA Calculator & Predictor**: UNEC earned-credit (`score >= 51`) GPA calculation with animated ring indicator, snapshot history comparison, target GPA prediction, and sharing.
-- **Curriculum (Major Plan)**: 8-semester study plans across 15 UNEC majors with credit completion tracking, subject codes toggle, absence limits, and direct links to matching materials.
+- **Curriculum (Major Plan)**: 8-semester study plans across 25 UNEC majors with credit completion tracking, subject codes toggle, absence limits, and direct links to matching materials.
 - **Student Compass**: Bilingual (AZ/EN) guidance articles for students and applicants with category filters, search, bookmarks, collapsible table of contents, tables, action checklists, and official source links.
 - **Pomodoro Timer & Exam Countdowns**: Timestamp-accurate Focus/Break Pomodoro intervals with optional completion notifications, plus exam date countdowns.
 - **Dashboard & Material Requests**: Local XP rank progression, profile and a device-only request notebook. Use the link in Material Requests to post to the shared website board.
@@ -52,3 +52,7 @@ LD_LIBRARY_PATH="$PWD/native/target/release:$LD_LIBRARY_PATH" UNEC_TEST_JNI=1 \
 ```
 
 Commit the rebuilt libraries with native source changes. When dependencies change, update the notices in `app/src/main/assets/native-search-notices.txt` as well.
+
+### 1.2.5 preview source (build 9)
+
+Includes 25 offline curricula and 24/36/48-round Unepoly games. The download above remains build 8 until a matching signing key is available. From the website checkout run `node tools/build-site.mjs`, then from this checkout run `python3 tools/sync-curriculum.py` and `python3 tools/sync-curriculum.py --check`. Use `--site PATH` if the repositories are not siblings. The Android unit tests decode the actual asset and check all eight semesters and 240 credits per major.

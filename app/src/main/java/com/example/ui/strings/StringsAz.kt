@@ -54,7 +54,7 @@ val StringsAz: Map<String, String> = mapOf(
     "featCompassDesc" to "Tələbələr və abituriyentlər üçün praktik bələdçi.",
     "featTestsDesc" to "PDF test banklarından suallarla biliklərini yoxla.",
     "featGpaDesc" to "UNEC qaydası ilə orta balını və hədəfini hesabla.",
-    "featPlanDesc" to "15 ixtisas üzrə 8 semestrlik dərs planını izlə.",
+    "featPlanDesc" to "25 ixtisas üzrə 8 semestrlik dərs planını izlə.",
     "featRequestsDesc" to "Lazım olan materiallar üçün istək paylaş.",
     "featTimerDesc" to "Pomodoro fokus taymeri və imtahan geri sayımı.",
     "featDashDesc" to "XP səviyyən, streak və badgelərinə bax.",
