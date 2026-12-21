@@ -10,6 +10,7 @@ val StringsAz: Map<String, String> = mapOf(
     "functionsCampus" to "Tələbə həyatı",
     "navStudentPlus" to "TələbəPlus və endirimlər",
     "navCareer" to "Karyera elanları",
+    "navStudyDesk" to "Əlfəcinlər, kartlar və oflayn PDF-lər",
     "navOnlineDashboard" to "Onlayn profil və qarderob",
     "opensInBrowser" to "Brauzerdə açılır",
     "unepolyOffline" to "UNEC kampusunda stolüstü oyun · Oflayn",

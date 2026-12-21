@@ -10,6 +10,7 @@ val StringsEn: Map<String, String> = mapOf(
     "functionsCampus" to "Student life",
     "navStudentPlus" to "StudentPlus and discounts",
     "navCareer" to "Career opportunities",
+    "navStudyDesk" to "Bookmarks, flashcards and offline PDFs",
     "navOnlineDashboard" to "Online profile and wardrobe",
     "opensInBrowser" to "Opens in your browser",
     "unepolyOffline" to "UNEC campus board game · Offline",

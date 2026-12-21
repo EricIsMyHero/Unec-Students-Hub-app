@@ -13,6 +13,7 @@ import androidx.compose.material.icons.rounded.Casino
 import androidx.compose.material.icons.rounded.EventNote
 import androidx.compose.material.icons.rounded.Explore
 import androidx.compose.material.icons.rounded.Forum
+import androidx.compose.material.icons.rounded.Bookmarks
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Quiz
 import androidx.compose.material.icons.rounded.SportsEsports
@@ -43,6 +44,7 @@ import com.example.ui.theme.LocalUnecPalette
 fun FunctionsScreen(onNavigate: (Any) -> Unit) {
     DirectoryList {
         heading("functionsStudy")
+        websiteEntry("navStudyDesk", Icons.Rounded.Bookmarks, "/#/functions")
         entry("navTests", Icons.Rounded.Quiz) { onNavigate(TestsRoute()) }
         entry("navGpa", Icons.Rounded.Calculate) { onNavigate(GpaRoute) }
         entry("navPlan", Icons.Rounded.EventNote) { onNavigate(CurriculumRoute) }

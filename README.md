@@ -55,4 +55,8 @@ Commit the rebuilt libraries with native source changes. When dependencies chang
 
 ### 1.2.5 preview source (build 9)
 
-Includes 25 offline curricula and 24/36/48-round Unepoly games. The download above remains build 8 until a matching signing key is available. From the website checkout run `node tools/build-site.mjs`, then from this checkout run `python3 tools/sync-curriculum.py` and `python3 tools/sync-curriculum.py --check`. Use `--site PATH` if the repositories are not siblings. The Android unit tests decode the actual asset and check all eight semesters and 240 credits per major.
+Includes 25 offline curricula and 24/36/48-round Unepoly games. The public download changes only after signature verification. From the website checkout run `node tools/build-site.mjs`, then from this checkout run `python3 tools/sync-curriculum.py` and `python3 tools/sync-curriculum.py --check`. Use `--site PATH` if the repositories are not siblings. The Android unit tests decode the actual asset and check all eight semesters and 240 credits per major.
+
+The bundled Functions screen links to the website's bookmarks, flashcards and offline PDF library. These use the browser's account and storage. Download a public PDF using **Save offline** while connected. Android's native downloads are separate.
+
+For a preview update, configure the release environment above and run `./gradlew :app:assembleRelease :app:testDebugUnitTest`. With the website checkout alongside this repo, run `python3 tools/stage-preview.py --check` then `python3 tools/stage-preview.py`. This checks the current APK signature, app links certificate, application ID and version before staging the new APK, download links and offline manifest for review. No signing material is stored in either repository.
