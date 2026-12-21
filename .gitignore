@@ -7,3 +7,7 @@ node_modules/
 local.properties
 *.keystore
 *.jks
+
+*.p12
+*.pfx
+keystore-password.txt

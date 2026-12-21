@@ -42,7 +42,7 @@ previous = re.search(r'id="rowAndroidDownload" href="(/downloads/unec-students-h
 if not previous:
     raise SystemExit('Current download link missing')
 old_link = previous[1]
-(old_package, old_code, _), old_signer = inspect(args.site / old_link.split('?')[0].lstrip('/'))
+(old_package, old_code, old_version), old_signer = inspect(args.site / old_link.split('?')[0].lstrip('/'))
 (package, code, version), signer = inspect(args.apk)
 if package != old_package or signer != old_signer or int(code) <= int(old_code):
     raise SystemExit('Package, signing certificate or upgrade version mismatch')
@@ -60,5 +60,5 @@ if not args.check:
     index.write_text(html.replace(old_link, new_link))
     readme = root / 'README.md'
     readme.write_text(readme.read_text().replace(old_link, new_link).replace(
-        'Android 1.2.4 preview APK', f'Android {version} preview APK'))
+        f'Android {old_version} preview APK', f'Android {version} preview APK'))
     subprocess.run(['node', 'tools/build-site.mjs'], cwd=args.site, check=True)

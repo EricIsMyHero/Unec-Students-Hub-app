@@ -2,7 +2,11 @@
 
 Android application for **UNEC Students Hub**. The launcher opens the live website in a Trusted Web Activity, so the site and APK share the same layouts, themes, menus and web account.
 
-[Download the Android 1.2.4 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.2.4-preview.apk?build=8) (Android 8.0+).
+[Download the Android 1.2.5 preview APK](https://unecstudentshub.com/downloads/unec-students-hub-1.2.5-preview.apk?build=9) (Android 8.0+).
+
+**Upgrading from 1.2.4 or earlier** requires a one-time reinstall because the signing certificate changed. Check account sync and back up any local data before uninstalling. App-only data can be lost. Install the new APK after removing the old app.
+
+Build 9 and future updates use the release certificate with SHA-256 fingerprint `A5:7A:8B:C4:E8:5A:2E:34:1C:D3:95:15:ED:D0:A4:13:14:75:47:F7:AD:00:4D:60:29:13:4E:D8:7F:FE:C9:05`. Keep the encrypted keystore and its password backed up separately.
 
 Press and hold the launcher icon and choose **Oflayn alətlər** (**Offline tools**) to open the bundled tools and saved Android data. They also open automatically when Android has no active network. On devices whose browser cannot open a Trusted Web Activity, the site opens through a browser tab.
 
@@ -53,7 +57,7 @@ LD_LIBRARY_PATH="$PWD/native/target/release:$LD_LIBRARY_PATH" UNEC_TEST_JNI=1 \
 
 Commit the rebuilt libraries with native source changes. When dependencies change, update the notices in `app/src/main/assets/native-search-notices.txt` as well.
 
-### 1.2.5 preview source (build 9)
+### 1.2.5 preview (build 9)
 
 Includes 25 offline curricula and 24/36/48-round Unepoly games. The public download changes only after signature verification. From the website checkout run `node tools/build-site.mjs`, then from this checkout run `python3 tools/sync-curriculum.py` and `python3 tools/sync-curriculum.py --check`. Use `--site PATH` if the repositories are not siblings. The Android unit tests decode the actual asset and check all eight semesters and 240 credits per major.
 
